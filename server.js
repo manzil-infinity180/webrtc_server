@@ -46,7 +46,7 @@ io.on('connection', (socket) => {
             }
         }
         rooms[meetingId].users.push(socket.id);
-        console.log("User entered into the room: "+meetingId + "users : "+ socket.id);
+        console.log("User entered into the room: "+meetingId + " users : "+ socket.id);
     });
 
     socket.on("iceCandidate", ({candidate}) => {
@@ -99,7 +99,20 @@ io.on('connection', (socket) => {
         });
     });
 
-})
+    socket.on('fileOptions', (data) =>  {
+        const meetingId = users[socket.id].meetingId;
+        const otheruser = rooms[meetingId].users;
+        console.log(data);
+        otheruser.forEach((user) => {
+            if(user !== socket.id){
+                console.log(data);
+                io.to(user).emit('fileOptions',data);
+            }
+        });
+        
+    });
+
+});
 
 app.get('/', (req,res) => {
     res.send("hello");
