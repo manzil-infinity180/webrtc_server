@@ -5,6 +5,7 @@ import cors from 'cors';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
 import bodyParser from 'body-parser';
+import * as Y from 'yjs';
 // import { GoogleGenAI } from '@google/genai';
 import OpenAI from 'openai'; // Uncomment for OpenAI
 
